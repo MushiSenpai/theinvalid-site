@@ -2518,6 +2518,7 @@ Plan: `~/Documents/NAVARATNA/navaratna-plan.html` (rev 3). Nothing built; build 
 | CHAK-R18 | L | "No log record" is not "no value". Suricata 8.0.8 computed a JA4 for all 5 of our ClientHellos (a detection rule on ja4.hash fired for each, and the JA4s matched our own implementation 5/5), but with no server reply its eve tls record appeared only for the 2 hellos carrying a session_ticket extension. Two reruns ruled out a thread race. When cross-checking an engine, read the value through a path that runs on the input itself (a rule), and report missing apart from different. | CHAKRAVYUHA D-34 2026-12-17 | |
 
 
+| CHAK-R19 | L | A socket listing is not an exposure verdict. RT-3 called sshd "reachable from the LAN" on 12-08 because it listened on 0.0.0.0:22, but ufw (root-only, unread) already had default deny incoming and allowed :22 only on tailscale0. The fix was already in place for weeks; the check also demanded a redundant explicit deny. Read the firewall before calling a port open, and let checks accept every equivalent safe state. | CHAKRAVYUHA RT-3 2026-12-17 | |
 ## 2026-12-08 — UTSUSHIE first reference-set A/B: when the judge disagrees with the pixels [§B]
 
 | id | pri | lesson / decision | source | status |
